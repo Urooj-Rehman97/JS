@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie-App</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/2.0.1/css/ionicons.min.css">
+
+</head>
+
+<style>
+    body {
+
+        background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.9));
+        font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    }
+
+    html{
+        scroll-behavior: smooth;
+    }
+
+    .navbar-brand {
+        letter-spacing: 4px;
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        font-size: 1.5rem;
+    }
+
+    .navbar-brand span {
+        color: #e63636;
+    }
+
+    .navbar-brand sup {
+        font-size: 9px;
+        font-family: fantasy;
+        color: #e63636;
+
+    }
+
+    .navbar-nav {
+        text-align: center;
+    }
+
+    .navbar-nav a {
+        font-size: 0.9rem;
+    }
+
+    .form-control:focus {
+        border-color: #626e78;
+        box-shadow: none;
+    }
+
+    form .fas {
+        color: rgba(255, 255, 255, 0.9);
+        padding: 10px 5px;
+
+    }
+
+    @media only screen and (max-width: 1000px) {
+
+        .navbar-brand {
+            letter-spacing: 2px;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            font-size: 1.1rem;
+        }
+
+        .card {
+            margin: 8px 0;
+        }
+    }
+
+    @media only screen and (max-width: 450px) {
+        .carousel-item img {
+            width: 100%;
+            height: 40vh;
+        }
+    }
+
+
+    /* carousel */
+
+
+    .carousel-item img {
+        width: 100%;
+        height: 80vh;
+    }
+
+    /* section */
+
+    .main {
+        background: rgb(20, 20, 20);
+    }
+
+    h1 {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 1.6rem;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        color: whitesmoke;
+    }
+
+    h1 span {
+        color: #e63636;
+    }
+
+    h5 {
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        letter-spacing: 1px;
+        color: #cc3030;
+
+    }
+
+    p {
+        font-size: 0.7rem;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        letter-spacing: 0.2px;
+        color: rgb(255, 255, 255);
+    }
+
+    .row .card {
+        background: rgba(0, 0, 0, 0.5);
+    }
+
+    .card-body a {
+        color: whitesmoke;
+        padding: 10px 20px;
+        display: block;
+    }
+
+    /* 3rd sec */
+
+    #timer {
+        margin-top: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        padding: 10px 30px;
+        background: linear-gradient(-70deg, #dd2929be, #d42d2d);
+        color: white;
+        font-size: 1.1rem;
+        text-align: center;
+
+    }
+
+    .upcom {
+        margin-top: 22px;
+    }
+
+    /* footer */
+
+
+    .footer-basic {
+        padding: 40px 0;
+        background-color: #242323;
+        color: #ffffff;
+    }
+
+    .footer-basic ul {
+        padding: 0;
+        list-style: none;
+        text-align: center;
+        font-size: 18px;
+        line-height: 1.6;
+        margin-bottom: 0;
+    }
+
+    .footer-basic li {
+        padding: 0 10px;
+    }
+
+    .footer-basic ul a {
+        color: inherit;
+        text-decoration: none;
+        opacity: 0.8;
+    }
+
+    .footer-basic ul a:hover {
+        color: #e63636;
+    }
+
+    .footer-basic .social {
+        text-align: center;
+        padding-bottom: 25px;
+    }
+
+    .footer-basic .social>a {
+        font-size: 24px;
+        width: 40px;
+        height: 40px;
+        line-height: 40px;
+        display: inline-block;
+        text-align: center;
+        border-radius: 50%;
+        border: 1px solid #ccc;
+        margin: 0 8px;
+        color: inherit;
+        opacity: 0.75;
+    }
+
+    .footer-basic .social>a:hover {
+        opacity: 0.9;
+    }
+
+    .footer-basic .copyright {
+        margin-top: 15px;
+        text-align: center;
+        font-size: 13px;
+        color: #e63636;
+        margin-bottom: 0;
+    }
+
+    .footer-basic .copyright sup {
+        color: #aaa;
+    }
+</style>
+
+<body>
+
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="./app.html"><span>Net</span>Flix<sup>Lite</sup></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="./app.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#hollyWood">HollyWood</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#webSer">Web Series</a>
+                    </li>
+                </ul>
+                <form class="d-flex">
+                    <a href="./Srch.html"><i class="fas fa-search clk"></i></a>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <!-- navbar end -->
+
+
+    <!-- carousel -->
+
+    <div id="carouselExampleSlidesOnly" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="./Images/main.png" class="d-block w-100" alt="...">
+            </div>
+        </div>
+    </div>
+
+    <!-- carousel END -->
+
+
+    <!-- section start -->
+
+
+    <div class="container main mt-5" id="hollyWood">
+        <h1 class="text-center py-5">Holly<span>Wood</span></h1>
+        <div class="row mt-5">
+            <div class="col-md-3 col-sm-6">
+                <div class="card" style="width: 100%;">
+                    <img src="https://m.media-amazon.com/images/I/51aD+ieG0aS._AC_SS400_.jpg" class="card-img-top"
+                        alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title text-center my-4">Cruella</h5>
+                        <p class="card-text text-center my-4"> Estella is a young and clever grifter who's determined to
+                            make a name for herself in the fashion world. </p>
+                        <a href="https://www.netflix.com/pk/" target="_blank" class="btn btn-danger">For More &#8594</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="card" style="width: 100%;">
+                    <img src="https://www.tanikal.com/wp-content/uploads/2020/07/Palm-Springs-1.jpg"
+                        class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title text-center my-4">Palm Springs</h5>
+                        <p class="card-text text-center my-4">Stuck in a time loop, two wedding guests develop a budding
+                            romance while living the same day over.</p>
+                        <a href="https://www.netflix.com/pk/" target="_blank" class="btn btn-danger">For More &#8594</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="card" style="width: 100%;">
+                    <img src="https://target.scene7.com/is/image/Target/GUEST_95504797-3a53-4fc0-b0e7-bc1ad91642c1"
+                        class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title text-center my-4">The Father</h5>
+                        <p class="card-text text-center my-4">A man refuses all assistance from his daughter as he ages.
+                            He tries to make sense of his changing .</p>
+                        <a href="https://www.netflix.com/pk/" target="_blank" class="btn btn-danger">For More &#8594</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="card" style="width: 100%;">
+                    <img src="https://www.tanikal.com/wp-content/uploads/2021/05/A-Quiet-Place-Part-II.jpg"
+                        class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title text-center my-4">Quiet-Place-Part-II</h5>
+                        <p class="card-text text-center my-4">Following the deadly events at home, the Abbott family
+                            must now face the terrors of the outside.</p>
+                        <a href="https://www.netflix.com/pk/" target="_blank" class="btn btn-danger">For More &#8594</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-md-3 col-sm-6">
+                <div class="card" style="width: 100%;">
+                    <img src="data:image/jpeg;base64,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"
+                        class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title text-center my-4">Tenet</h5>
+                        <p class="card-text text-center my-4">When a few objects that can be manipulated and used as
+                            weapons in the future fall into the wrong hands.</p>
+                        <a href="https://www.netflix.com/pk/" target="_blank" class="btn btn-danger">For More &#8594</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="card" style="width: 100%;">
+                    <img src="https://www.tanikal.com/wp-content/uploads/2020/02/BIRDS-OF-PREY-THE-ALBUM.jpg"
+                        class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title text-center my-4">Birds Of Prey</h5>
+                        <p class="card-text text-center my-4">After being thrown out in the streets by Joker, Harley
+                            struggles to pick herself up. However, Harley teams up with Huntress.</p>
+                        <a href="https://www.netflix.com/pk/" target="_blank" class="btn btn-danger">For More &#8594</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="card" style="width: 100%;">
+                    <img src="https://d3t3ozftmdmh3i.cloudfront.net/production/podcast_uploaded_episode400/2189396/2189396-1568557670688-fc53acd5b27e4.jpg"
+                        class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title text-center my-4">The OutPost</h5>
+                        <p class="card-text text-center my-4"> A small unit of US soldiers battle courageously against
+                            an overwhelming army of Taliban fighters in a coordinated attack.</p>
+                        <a href="https://www.netflix.com/pk/" target="_blank" class="btn btn-danger">For More &#8594</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="card" style="width: 100%;">
+                    <img src="data:image/jpeg;base64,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"
+                        class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title text-center my-4">OnWard</h5>
+                        <p class="card-text text-center my-4">In a magical realm where technological advances have taken
+                            over, Ian and Barley, two elven brothers.</p>
+                        <a href="https://www.netflix.com/pk/" target="_blank" class="btn btn-danger">For More &#8594</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2nd section -->
+
+    <div class="container main mt-5" id="webSer">
+        <h1 class="text-center py-5">Web<span>Series</span></h1>
+        <div class="row mt-5 mySrh">
+            <div class="col-md-3 col-sm-6">
+                <div class="card" style="width: 100%;">
+                    <img src="https://is4-ssl.mzstatic.com/image/thumb/Music4/v4/2e/4c/6b/2e4c6b46-8120-c21c-4af3-c36c97d4ce65/source/400x400bb.jpg"
+                        class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title text-center my-4">Game Of Thrones</h5>
+                        <p class="card-text text-center my-4">Nine noble families wage war against each other in order
+                            to gain control over the mythical land of
+                            Westeros..</p>
+                        <a href="https://www.netflix.com/pk/" target="_blank" class="btn btn-danger">For More &#8594</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="card" style="width: 100%;">
+                    <img src="https://www.denofgeek.com/wp-content/uploads/2008/01/15335-3.jpg?resize=400%2C400"
+                        class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title text-center my-4">The Wire</h5>
+                        <p class="card-text text-center my-4">
+                            In the city of Baltimore, Detective James McNulty and his team investigate crimes and try
+                            their best to solve the bridge.</p>
+                        <a href="https://www.netflix.com/pk/" target="_blank" class="btn btn-danger">For More &#8594</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="card" style="width: 100%;">
+                    <img src="https://avatarfiles.alphacoders.com/107/107946.png" class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title text-center my-4">Rick & Morty</h5>
+                        <p class="card-text text-center my-4">After having been missing for nearly 20 years, Rick
+                            Sanchez suddenly arrives at daughter Beth's doorstep to move in with her and her family.</p>
+                        <a href="https://www.netflix.com/pk/" target="_blank" class="btn btn-danger">For More &#8594</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="card" style="width: 100%;">
+                    <img src="https://is1-ssl.mzstatic.com/image/thumb/Music3/v4/26/e6/25/26e6253f-565b-c8a8-ce4e-f50bf1fc4549/source/400x400bb.jpg"
+                        class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title text-center my-4">The Sopranos</h5>
+                        <p class="card-text text-center my-4"> Tony Soprano, an Italian-American mafia head based in New
+                            Jersey, struggles to manage his family and criminal life.</p>
+                        <a href="https://www.netflix.com/pk/" target="_blank" class="btn btn-danger">For More &#8594</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-5 mySrh">
+            <div class="col-md-3 col-sm-6">
+                <div class="card" style="width: 100%;">
+                    <img src="https://www.tanikal.com/wp-content/uploads/2021/09/Money-Heist.jpg" class="card-img-top"
+                        alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title text-center my-4">Money Heist</h5>
+                        <p class="card-text text-center my-4">A criminal mastermind who goes by "The Professor" has a
+                            plan to pull off the biggest heist.
+                        </p>
+                        <a href="https://www.netflix.com/pk/" target="_blank" class="btn btn-danger">For More &#8594</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="card" style="width: 100%;">
+                    <img src="https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781442353435/band-of-brothers-9781442353435_lg.jpg"
+                        class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title text-center my-4">Band Of Brothers</h5>
+                        <p class="card-text text-center my-4"> The story of Easy Company, 506th Regiment of the 101st
+                            Airborne Division from 1942.</p>
+                        <a href="https://www.netflix.com/pk/" target="_blank" class="btn btn-danger">For More &#8594</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="card" style="width: 100%;">
+                    <img src="https://www.denofgeek.com/wp-content/uploads/2020/07/Daredevil-1.jpg?resize=400%2C400"
+                        class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title text-center my-4">DareDevil</h5>
+                        <p class="card-text text-center my-4">Matt Murdock manages to overcome the challenges that he
+                            faces due to him being blind since childhood.
+                        </p>
+                        <a href="https://www.netflix.com/pk/" target="_blank" class="btn btn-danger">For More &#8594</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="card" style="width: 100%;">
+                    <img src="https://ivan.cheapcharts.de/us/1478049177/400x400.jpg" class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title text-center my-4">RiverDale</h5>
+                        <p class="card-text text-center my-4">Archie, Betty, Jughead and Veronica tackle being teenagers
+                            in a town that is
+                            rife with sinister happenings.</p>
+                        <a href="https://www.netflix.com/pk/" target="_blank" class="btn btn-danger">For More &#8594</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 3rd section -->
+
+    <div class="container mt-5">
+        <h1 class="text-center">Upcoming <span>Series</span></h1>
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xs-12" id="timer">
+            </div>
+        </div>
+        <div class="upcom">
+            <img src="https://wallpapercave.com/wp/wp8751913.jpg" alt="" class="img-fluid">
+        </div>
+    </div>
+
+    <!-- footer -->
+
+    <div class="footer-basic mt-5">
+        <footer>
+            <div class="social"><a href="https://www.instagram.com/accounts/login/"><i
+                        class="icon ion-social-instagram"></i></a><a
+                    href="https://accounts.snapchat.com/accounts/login?continue=https%3A%2F%2Faccounts.snapchat.com%2Faccounts%2Fwelcome"><i
+                        class="icon ion-social-snapchat"></i></a><a
+                    href="https://twitter.com/i/flow/login?input_flow_data=%7B%22requested_variant%22%3A%22eyJsYW5nIjoiZW4tZ2IifQ%3D%3D%22%7D"><i
+                        class="icon ion-social-twitter"></i></a><a href="https://www.facebook.com/"><i
+                        class="icon ion-social-facebook"></i></a></div>
+            <ul class="list-inline">
+                <li class="list-inline-item"><a href="https://media.netflix.com/en/">Home</a></li>
+                <li class="list-inline-item"><a href="https://help.netflix.com/en/">Help Center</a></li>
+                <li class="list-inline-item"><a href="https://help.netflix.com/en/node/412">About</a></li>
+                <li class="list-inline-item"><a href="https://help.netflix.com/legal/termsofuse">Terms</a></li>
+                <li class="list-inline-item"><a href="https://help.netflix.com/legal/privacy">Privacy Policy</a></li>
+            </ul>
+            <p class="copyright">NetFlix<sup>Lite</sup> © 2021</p>
+        </footer>
+    </div>
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+    <script src="./Script/countdown.js"></script>
+
+    <!-- 3rd sec -->
+
+    <script type="text/javascript">
+        $('#timer').countdown('2021/12/03', function (event) {
+            $(this).html(event.strftime('<div> %w week </div>'
+                + '<div> %d Day </div>'
+                + '<div> %H Hours </div>'
+                + '<div> %M Minutes </div>'
+                + '<div> %S Seconds </div>'));
+        });
+    </script>
+
+
+</body>
+
+</html>

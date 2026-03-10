@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1 id="nor">trtre</h1>
+    <input type="text" id="o">
+    <button id="nam"  onclick="person.data()">dfgjhdgfdsg</button>
+    <p id="name">This is a text</p>
+    <p class="names">This is a text</p>
+    <p class="names">This is a text</p>
+    <p class="names">This is a text</p>
+    <p class="names">This is a text</p>
+    <p class="names">This is a text</p>
+
+    <button onclick="">Button</button>
+    <script>
+        function getNames() {
+    // get names from the database or API
+    let firstName = 'John',
+        lastName = 'Doe';
+
+    // return as an array
+    return [firstName, lastName];
+}
+var oldnames= getNames();
+window.console.log(oldnames[0]);
+
+//array
+        var students = [
+            ["yes", 2],
+            ["no", 5],
+            ["three", 9]
+        ]
+
+
+        // var name=document.getElementById("name").value;
+        document.write(students[0][1] + students[0][0]);
+
+
+        //eventhandler/listener
+        var nott =document.getElementById("nor");
+        // nott.addEventListener("click", function() {
+
+            nott.style.color = "yellow";
+        // });
+
+
+        //arrow function
+
+        you = document.getElementById("nam");
+        you.addEventListener("keypress", (event) => {
+            if (event.keyCode == 13) {
+                r = document.getElementsByClassName("names");
+                for (var i = 0; i < r.length; i++) {
+                    //  r= document.getElementsByClassName("names")[i];
+                    r[i].style.color = "red";
+                    r[i].style.textAlign = "right";
+                }
+            }
+        });
+
+        //promise new features in js
+
+
+
+
+
+
+        document.getElementById("name").innerHTML = "Hi This is my Website";
+        let a = 7;
+        a = 9;
+        const c = 7;
+
+        var arr = new Array(6, 4, 7);
+        //Object definition
+        var car = new Object();
+        car.model = "BMW";
+        car.color = "Silver";
+        
+        with (car){
+        alert( model);
+
+        }
+
+
+        //another method
+        var l= 24;
+        var person = {
+            name: document.getElementById("o").value,
+            age: l,
+            education: "graduation",
+            data: function () {
+                console.log(person.name);
+                console.log(person.age);
+            }
+        }
+    with (person){
+        alert(age);
+    }
+
+        //another method of function
+        function stud(fname, batch) {
+            this.fname = fname;
+            this.batch = batch;
+        }
+
+        var array = new Array()
+
+        student = new stud("Sabeeh", "211F1");
+        // document.write(student.fname+student.batch);
+        student2 = new stud("Zaid", "2111F1");
+        console.log(student2.batch);
+
+        //built-in
+        var naam = new String("Muhammad Waqas Aalam Ansari");
+        document.write(naam.charAt(9));
+        document.write(naam.length);
+        document.write(naam.replace("Waqas", "Sabeeh"));
+        document.write(naam.lastIndexOf("m"));
+        document.write(naam.toUpperCase() + naam.fontcolor("blue"));
+
+        var aaj = new Date();
+        document.write("<br>" + aaj.getDate() + "<br>" + aaj.getMonth() + "<br>" + aaj.getFullYear() + aaj.getMonth());
+        document.write("<br>" + aaj.getFullYear());
+
+        // document.write(car.model + car.color);
+    </script>
+</body>
+
+</html>

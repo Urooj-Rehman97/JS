@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search-Result</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/2.0.1/css/ionicons.min.css">
+
+
+    <style>
+        body {
+
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.9));
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        }
+
+        .navbar-brand {
+            letter-spacing: 4px;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            font-size: 1.5rem;
+        }
+
+        .navbar-brand span {
+            color: #e63636;
+        }
+
+        .navbar-brand sup {
+            font-size: 9px;
+            font-family: fantasy;
+            color: #e63636;
+
+        }
+
+        .form-control:focus {
+            border-color: #626e78;
+            box-shadow: none;
+        }
+
+        form .fas {
+            color: rgba(255, 255, 255, 0.9);
+            padding: 10px 5px;
+
+        }
+
+        .main {
+            background: rgb(20, 20, 20);
+        }
+
+        h1 {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 1.6rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: whitesmoke;
+        }
+
+        h1 span {
+            color: #e63636;
+        }
+
+
+        p {
+            font-size: 0.7rem;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            letter-spacing: 0.2px;
+            color: rgb(255, 255, 255);
+        }
+
+        .row .card {
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .card-body a {
+            color: whitesmoke;
+            padding: 10px 20px;
+            display: block;
+        }
+
+
+        /* 3rd sec */
+
+        #timer {
+            margin-top: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 10px 30px;
+            background: linear-gradient(-70deg, #dd2929be, #d42d2d);
+            color: white;
+            font-size: 1.1rem;
+            text-align: center;
+
+        }
+
+        .upcom {
+            margin-top: 22px;
+        }
+
+        /* footer */
+
+
+        .footer-basic {
+            padding: 40px 0;
+            background-color: #242323;
+            color: #ffffff;
+        }
+
+        .footer-basic ul {
+            padding: 0;
+            list-style: none;
+            text-align: center;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .footer-basic li {
+            padding: 0 10px;
+        }
+
+        .footer-basic ul a {
+            color: inherit;
+            text-decoration: none;
+            opacity: 0.8;
+        }
+
+        .footer-basic ul a:hover {
+            color: #e63636;
+        }
+
+        .footer-basic .social {
+            text-align: center;
+            padding-bottom: 25px;
+        }
+
+        .footer-basic .social>a {
+            font-size: 24px;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            display: inline-block;
+            text-align: center;
+            border-radius: 50%;
+            border: 1px solid #ccc;
+            margin: 0 8px;
+            color: inherit;
+            opacity: 0.75;
+        }
+
+        .footer-basic .social>a:hover {
+            opacity: 0.9;
+        }
+
+        .footer-basic .copyright {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 13px;
+            color: #e63636;
+            margin-bottom: 0;
+        }
+
+        .footer-basic .copyright sup {
+            color: #aaa;
+        }
+
+        @media only screen and (max-width: 1000px) {
+
+            .navbar-brand {
+                letter-spacing: 2px;
+                font-family: Georgia, 'Times New Roman', Times, serif;
+                font-size: 1.1rem;
+            }
+
+            .card {
+                margin: 8px 0;
+            }
+        }
+        .container{
+            height: auto;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- navbar -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="./app.html"><span>Net</span>Flix<sup>Lite</sup></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <form class="d-flex ms-auto">
+                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="search" id="input">
+                    <a href="#"><i class="fas fa-search clk" id="myFunc"></i></a>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- sec -->
+
+    <div class="container main mt-5" id="srchRes">
+        <h1 class="text-center py-5">Search<span>Result</span></h1>
+        <div class="row" id="row">
+
+
+        </div>
+    </div>
+    <div class="modal fade"  id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header" style="background-color: #000000;">
+              <button type="button" class="btn-close" style="background-color: whitesmoke;" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" style="text-align: center;background-color: #000000;">
+                <div class="card" style="width: auto;">
+                    <img id="mImg" src="" style="height: 300px;" class="card-img-top" alt="...">
+                    <div class="card-body">
+                      <h5 id="mCt" class="card-title"></h5>
+                      <p id="mCtext" style="color: black;" class="card-text"></p>
+                      <a id="mA" href="#" class="btn btn-primary"></a>
+                    </div>
+                  </div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+
+    <!-- 3rd section -->
+
+    <div class="container mt-5">
+        <h1 class="text-center">Upcoming <span>Series</span></h1>
+        <di weqv class="row">
+            <div class="col-md-12 col-sm-12 col-xs-12" id="timer">
+            </div>
+        </di    weqv>
+        <div class="upcom">
+            <img src="https://wallpapercave.com/wp/wp8751913.jpg" alt="" class="img-fluid">
+        </div>
+    </div>
+
+    <!-- footer -->
+
+    <div class="footer-basic mt-5">
+        <footer>
+            <div class="social"><a href="https://www.instagram.com/accounts/login/"><i
+                        class="icon ion-social-instagram"></i></a><a
+                    href="https://accounts.snapchat.com/accounts/login?continue=https%3A%2F%2Faccounts.snapchat.com%2Faccounts%2Fwelcome"><i
+                        class="icon ion-social-snapchat"></i></a><a
+                    href="https://twitter.com/i/flow/login?input_flow_data=%7B%22requested_variant%22%3A%22eyJsYW5nIjoiZW4tZ2IifQ%3D%3D%22%7D"><i
+                        class="icon ion-social-twitter"></i></a><a href="https://www.facebook.com/"><i
+                        class="icon ion-social-facebook"></i></a></div>
+            <ul class="list-inline">
+                <li class="list-inline-item"><a href="https://media.netflix.com/en/">Home</a></li>
+                <li class="list-inline-item"><a href="https://help.netflix.com/en/">Help Center</a></li>
+                <li class="list-inline-item"><a href="https://help.netflix.com/en/node/412">About</a></li>
+                <li class="list-inline-item"><a href="https://help.netflix.com/legal/termsofuse">Terms</a></li>
+                <li class="list-inline-item"><a href="https://help.netflix.com/legal/privacy">Privacy Policy</a></li>
+            </ul>
+            <p class="copyright">NetFlix<sup>Lite</sup> © 2021</p>
+        </footer>
+    </div>
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+    <script src="./Script/countdown.js"></script>
+
+
+    <!-- 2nd sec -->
+
+    <script>
+
+        $(document).ready(function () {
+
+
+            $('#myFunc').click(function () {
+                $('#srchRes').animate({
+                    height: "130rem",
+                }, 2000);
+            });
+
+
+            $('.clk').click(function () {
+                var row = document.getElementById('row');
+                $("#row").html(" ");
+                $.get("http://www.omdbapi.com/?s=" + $("#input").val() + "&apikey=fc579d75", function (response) {
+                    console.log(response);
+                    for (var i in response.Search) {
+                        var DivCard = document.createElement('div');
+                        DivCard.classList = "cmain col-lg-3 col-md-3 col-sm-6 mt-5";
+                        DivCard.innerHTML = "<div class='card' data-bs-toggle='modal' data-bs-target='#exampleModal' onclick='func(this)' id=" +
+                            response.Search[i].imdbID + " style='width: 100%;'><img src=" +
+                            response.Search[i].Poster + " class='card-img-top' style='height:250px' alt='...'><div class='card-body'><h5 class='card-title text-center text-white'>" +
+                            response.Search[i].Title + "</h5><p class='card-text text-center'>" +
+                            response.Search[i].Year + "</p><a href='#' class='btn btn-danger text-capitalize'>" +
+                            response.Search[i].Type + "</a></div></div>"
+
+                        row.appendChild(DivCard);
+                    }
+                })
+            })
+            // $('.clk').click(function () {
+            //     // console.log("anhvgjhtf");
+            //     $.ajax({
+            //     url:"data.json",
+            //     type:"GET",
+            //     datatype:"json/text",
+            //     success:function(mubsir){
+            //         console.log(mubsir);
+            //     },
+            //     error:function(){
+            //         console.log("error agya");
+            //     }
+            // })
+        })
+            
+
+        // })
+
+        function func(title) {
+            console.log(title.id);
+            $.get("http://www.omdbapi.com/?i="+title.id+"&apikey=fc579d75",function(response){
+                    $("#mImg").attr("src",response.Poster)
+                    $("#mCt").text(response.Title)
+                    $("#mCtext").text(response.Plot)
+                    $('#mA').text(response.imdbRating)
+                })
+        }
+
+
+
+    </script>
+
+
+
+
+    <!-- 3rd sec -->
+
+    <script type="text/javascript">
+        $('#timer').countdown('2021/12/03', function (event) {
+            $(this).html(event.strftime('<div> %w week </div>'
+                + '<div> %d Day </div>'
+                + '<div> %H Hours </div>'
+                + '<div> %M Minutes </div>'
+                + '<div> %S Seconds </div>'));
+        });
+    </script>
+
+
+</body>
+
+</html>

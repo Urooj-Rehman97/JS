@@ -1,0 +1,119 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+    <!-- <script src="jsondata.js"></script> -->
+</head>
+<body>
+    <h1 id="i">Aptech Database</h1>
+<table border="1" id="table">
+    <tr>
+<td colspan="6">Employees</td>
+<td rowspan="2" colspan="2">Students</td>
+    </tr>
+    <tr>
+<td colspan="2">Faculty</td>
+<td colspan="2">Admin</td>
+<td colspan="2">Tech</td>
+    </tr>
+    <tr>
+
+        <td>ID</td>
+        <td>NAME</td>
+        <td>ID</td>
+        <td>NAME</td>
+        <td>ID</td>
+        <td>NAME</td>
+        <td>ID</td>
+        <td>NAME</td>
+    </tr>
+     <tr id="row">
+        <td id="fi"></td>
+        <td id="fn"></td>
+        <td id="ai"><img src="" width="100" alt=""></td>
+        <td id="an"></td>
+        <td id="ti"></td>
+        <td id="tn"></td>
+        <td id="si"></td>
+        <td id="sn"></td>
+        <td id="cr"></td>
+    
+    </tr>
+</table>
+
+    </p>
+    <!-- <input type="text" name="" id="input"> -->
+    <script>
+   let img= "Images/main.png";
+//    document.querySelector("img").setAttribute("src","Images/main.png");
+    let Aptech=[emp=[ fac={
+    name:"Abbas Manzoor",
+    id: 74574
+}, tech={
+    name:"SpiderMan",
+    id:56
+}, adm={
+    name:"rashid",
+    id:67
+}],std={
+    name:"Abdul Rehman",
+    id:"Std1342536",
+    course:["C", "JS", "MS Office", DMW={
+        M1: "HTML",
+        M2:"Css",
+        M3:"JS"
+    } ]
+}];  
+
+
+document.querySelector("#fi").innerHTML=Aptech[0][0].id;
+document.querySelector("#fn").innerHTML=Aptech[0][0].name;
+document.querySelector("#ai").innerHTML=Aptech[0][1].id;
+document.querySelector("#an").innerHTML=Aptech[0][1].name;
+document.querySelector("#ti").innerHTML=Aptech[0][2].id;
+document.querySelector("#tn").innerHTML=name
+document.querySelector("#si").innerHTML=Aptech[1].id;
+document.querySelector("#sn").innerHTML=Aptech[1].name;
+document.querySelector("#cr").innerHTML=Aptech[1].course[3].M1;
+
+//  document.getElementById("input").value="<h1>World </h1>";
+
+// let data = fetch("data.json");
+// data.then(console.log(data));
+
+// console.log(data);
+// let response = data.json();
+
+// $.getJSON("data.json", function(response){
+//      console.log(response);
+//     var table= document.getElementById("table");
+// for(let i=0; i<response.length; i++ ){
+//     for(let j=0; j<2; j++ ){
+//     // if(response[i].name=="SpiderMan"){
+//      console.log(response[i][j].id);
+//         let row= " <tr><td>"+ response[i][j].id+ "</td> <td>"+ response[i][j].name+ "</td> </tr>";
+//         table.innerHTML+=row;
+
+
+//     // }
+//     }
+// }
+// });
+
+    // let data = response.JSON();
+    // document.querySelector("#i").innerHTML=response;
+
+//     fetch("data.json")
+//   .then(response => response.json())
+//   .then(json => console.log(json));
+
+
+
+    </script>
+</body>
+</html>
